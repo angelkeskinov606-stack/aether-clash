@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aether Clash: Legends</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0b0f19" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #070a12; font-family: system-ui, -apple-system, sans-serif; color: #fff; }
+    canvas#game { display: block; width: 100%; height: 100%; touch-action: none; }
+
+    /* 1. ЕКРАН ЗА ЗАРЕЖДАНЕ (WELCOME + ЖИВ LEGEND SKIN) */
+    #loader {
+      position: fixed; inset: 0; z-index: 50;
+      background: radial-gradient(circle at center, #1b153a 0%, #070a12 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 18px 16px 24px; text-align: center;
+    }
+    .top-load { width: 100%; max-width: 520px; }
+    .welcome-txt {
+      font-size: 32px; font-weight: 900; letter-spacing: 4px;
+      background: linear-gradient(90deg, #38bdf8, #fde047, #f472b6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .welcome-bg { font-size: 13px; font-weight: 700; color: #e2e8f0; letter-spacing: 1px; margin-top: 2px; }
+    .net-status { font-size: 11px; color: #94a3b8; margin: 6px 0 8px; }
+    .bar-wrap { width: 100%; height: 10px; background: rgba(30,41,59,0.9); border: 1px solid #334155; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #a855f7, #fde047, #38bdf8); transition: width 0.12s linear; }
+    .load-sub { font-size: 11px; color: #cbd5e1; margin-top: 5px; }
+
+    .showcase-box { display: flex; flex-direction: column; align-items: center; }
+    .legend-badge {
+      font-size: 15px; font-weight: 900; letter-spacing: 3px; color: #fde047;
+      background: rgba(253,224,71,0.12); border: 1px solid #fde047;
+      padding: 4px 16px; border-radius: 99px; margin-bottom: 6px;
+      box-shadow: 0 0 18px rgba(253,224,71,0.45);
+      animation: pulseBadge 1.4s infinite alternate;
+    }
+    @keyframes pulseBadge { from { transform: scale(0.97); } to { transform: scale(1.05); } }
+    #skinPreview { width: 230px; height: 230px; }
+
+    /* 2. ВХОД ПРЕЗ GMAIL ИЛИ APPLE */
+    #authScreen {
+      position: fixed; inset: 0; z-index: 45;
+      background: radial-gradient(circle at center, #141e38 0%, #070a12 100%);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 18px; text-align: center;
+    }
+    .auth-box {
+      width: 100%; max-width: 390px; background: rgba(15,23,42,0.92);
+      border: 1px solid #334155; border-radius: 18px; padding: 20px;
+    }
+    .auth-box h2 { color: #38bdf8; font-size: 22px; margin-bottom: 6px; }
+    .auth-box p { font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
+    .provider-row { display: flex; gap: 10px; margin-bottom: 12px; }
+    .prov-btn {
+      flex: 1; padding: 10px; border-radius: 12px; border: 2px solid #334155;
+      background: #1e293b; color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .prov-btn.active { border-color: #fde047; background: #273549; }
+    .auth-input {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #475569;
+      background: #0b1120; color: #fff; font-size: 13px; margin-bottom: 12px; outline: none;
+    }
+    .login-submit {
+      width: 100%; padding: 12px; border: none; border-radius: 12px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7); color: #fff;
+      font-weight: 900; font-size: 14px; cursor: pointer;
+    }
+    .vip-hint { font-size: 11px; color: #4ade80; margin-top: 10px; line-height: 1.35; }
+
+    /* 3. ГЛАВНО МЕНЮ */
+    #menu {
+      position: fixed; inset: 0; background: radial-gradient(circle at center, #16213e 0%, #0b0f19 100%);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 20; padding: 12px; text-align: center; overflow-y: auto;
+    }
+    .top-nav {
+      width: 100%; max-width: 820px; display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px; gap: 8px; flex-wrap: wrap;
+    }
+    .acc-pill {
+      background: rgba(15,23,42,0.9); border: 1px solid #38bdf8; color: #e2e8f0;
+      padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    }
+    .pts-pill {
+      background: rgba(15,23,42,0.9); border: 1px solid #fde047; color: #fde047;
+      padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 800;
+    }
+    .shop-btn {
+      background: linear-gradient(135deg, #f59e0b, #ec4899); border: none; color: #fff;
+      padding: 7px 16px; border-radius: 99px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .logout-btn {
+      background: #1e293b; border: 1px solid #475569; color: #cbd5e1;
+      padding: 6px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    #menu h1 { font-size: 23px; letter-spacing: 1px; color: #38bdf8; margin-bottom: 3px; }
+    #menu p { font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
+    .roles { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
+    .role-btn {
+      padding: 6px 13px; border-radius: 99px; border: 2px solid #334155; background: rgba(15,23,42,0.9);
+      color: #e2e8f0; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .role-btn.active { border-color: #38bdf8; background: #0284c7; color: #fff; }
+
+    .heroes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 860px; }
+    .card {
+      background: rgba(30,41,59,0.88); border: 2px solid #334155; border-radius: 14px; padding: 11px; width: 195px;
+      cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    }
+    .card:active, .card:hover { transform: scale(1.03); border-color: #38bdf8; }
+    .card h3 { font-size: 15px; margin-bottom: 4px; }
+    .tag { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 99px; margin-bottom: 5px; font-weight: 700; }
+    .skin-active { font-size: 11px; color: #fde047; font-weight: 700; margin-bottom: 4px; }
+    .card p { font-size: 11px; color: #cbd5e1; line-height: 1.3; }
+
+    /* 4. SHOP МЕНЮ */
+    #shopModal {
+      position: fixed; inset: 0; background: rgba(6,10,20,0.95); z-index: 40;
+      display: none; flex-direction: column; align-items: center; padding: 16px; overflow-y: auto;
+    }
+    .shop-head {
+      width: 100%; max-width: 840px; display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; gap: 8px; flex-wrap: wrap;
+    }
+    .close-shop { background: #334155; color: #fff; border: none; padding: 8px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .bonus-btn { background: #10b981; color: #052e16; border: none; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .shop-grid { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; max-width: 860px; }
+    .skin-card { background: #111827; border: 2px solid #334155; border-radius: 14px; padding: 12px; width: 198px; text-align: center; }
+    .skin-card.legend {
+      border-color: #fde047; background: linear-gradient(180deg, #271c45 0%, #111827 100%);
+      box-shadow: 0 0 22px rgba(253,224,71,0.35);
+    }
+    .skin-card h4 { font-size: 15px; margin: 4px 0; }
+    .skin-card .stat { font-size: 12px; color: #4ade80; font-weight: 800; margin-bottom: 6px; }
+    .skin-card p { font-size: 11px; color: #cbd5e1; margin-bottom: 10px; line-height: 1.3; }
+    .buy-btn {
+      width: 100%; padding: 8px; border: none; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer;
+      background: #38bdf8; color: #082f49;
+    }
+    .skin-card.legend .buy-btn { background: linear-gradient(90deg, #fde047, #f59e0b); color: #1f1300; }
+    .buy-btn.equipped { background: #22c55e !important; color: #052e16 !important; }
+
+    /* 5. HUD И КРАЙ */
+    #hud {
+      position: fixed; top: 8px; left: 12px; right: 12px; display: none; justify-content: space-between; align-items: center;
+      pointer-events: none; z-index: 10; font-size: 12px; font-weight: 700; gap: 6px;
+    }
+    .pill { background: rgba(15,23,42,0.85); border: 1px solid #334155; padding: 6px 10px; border-radius: 99px; white-space: nowrap; }
+    #gameover {
+      position: fixed; inset: 0; background: rgba(9,13,24,0.9); display: none; flex-direction: column;
+      align-items: center; justify-content: center; z-index: 30; text-align: center; padding: 20px;
+    }
+    #gameover h2 { font-size: 32px; margin-bottom: 10px; }
+    #gameover button {
+      margin-top: 14px; padding: 12px 26px; font-size: 16px; font-weight: 700; border: none; border-radius: 12px;
+      background: #38bdf8; color: #0b0f19; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 1. ЗАРЕЖДАНЕ С WELCOME + ЖИВ LEGEND SKIN НА ZEX -->
+<div id="loader">
+  <div class="top-load">
+    <div class="welcome-txt">WELCOME</div>
+    <div class="welcome-bg">ДОБРЕ ДОШЛИ В AETHER CLASH: LEGENDS</div>
+    <div class="net-status" id="netStatus">🌐 Проверка на интернет връзката и ресурсите...</div>
+    <div class="bar-wrap"><div class="bar-fill" id="loadBar"></div></div>
+    <div class="load-sub" id="loadText">Зареждане на арената и героя Zex... 0%</div>
+  </div>
+
+  <div class="showcase-box">
+    <div class="legend-badge">LEGEND SKIN</div>
+    <canvas id="skinPreview" width="260" height="260"></canvas>
+    <div style="font-size:13px; color:#fde047; font-weight:800;">🗡️ Zex — Eclipse Phantom (+15 ATK · 20 € / Безплатен за теб)</div>
+  </div>
+
+  <div style="font-size:11px; color:#64748b;">AETHER CLASH: LEGENDS · EXP / MID / ROAM / JUNGLE</div>
+</div>
+
+<!-- 2. ВХОД С GMAIL ИЛИ APPLE (ПАЗИ АКАУНТА) -->
+<div id="authScreen">
+  <div class="auth-box">
+    <h2>Вход в акаунт</h2>
+    <p>Влез с Gmail или Apple, за да се запазят точките, скиновете и прогресът ти.</p>
+    <div class="provider-row">
+      <button class="prov-btn active" id="provGmail" onclick="setProvider('Gmail')">📧 Gmail</button>
+      <button class="prov-btn" id="provApple" onclick="setProvider('Apple')"> Apple</button>
+    </div>
+    <input class="auth-input" id="accEmail" type="email" placeholder="Въведи Gmail или Apple имейл..." />
+    <button class="login-submit" onclick="loginAccount()">Продължи и запази акаунта</button>
+    <div class="vip-hint">★ Ако влезеш с твоя имейл (съдържащ <b>angelkeskinov606</b>), Legend скинът на Zex се отключва <b>напълно безплатно</b>!</div>
+  </div>
+</div>
+
+<!-- 3. ГЛАВНО МЕНЮ -->
+<div id="menu">
+  <div class="top-nav">
+    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+      <div class="acc-pill" id="accBadge">Акаунт: Гост</div>
+      <button class="logout-btn" onclick="logoutAccount()">Смени акаунт</button>
+    </div>
+    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+      <div class="pts-pill">💎 Points: <span id="ptsVal">1200</span></div>
+      <button class="shop-btn" onclick="openShop()">🛒 SHOP</button>
+    </div>
+  </div>
+
+  <h1>AETHER CLASH: LEGENDS</h1>
+  <p>Избери роля и герой, за да свалиш Червеното ядро!</p>
+
+  <div class="roles" id="roleBar">
+    <button class="role-btn" data-role="EXP" onclick="selectRole('EXP')">⚔️ EXP (Горе)</button>
+    <button class="role-btn active" data-role="MID" onclick="selectRole('MID')">✨ MID (Център)</button>
+    <button class="role-btn" data-role="ROAM" onclick="selectRole('ROAM')">🛡️ ROAM (Поддръжка)</button>
+    <button class="role-btn" data-role="JUNGLE" onclick="selectRole('JUNGLE')">🌿 JUNGLE (Джунгла)</button>
+  </div>
+
+  <div class="heroes">
+    <div class="card" onclick="startGame('zex')">
+      <h3 style="color:#c084fc;">🗡️ Zex</h3>
+      <span class="tag" style="background:#7e22ce;">АСАСИН</span>
+      <div class="skin-active" id="label-zex">Скин: Стандартен</div>
+      <p>Светкавичен асасин: сенчест нож, блинк телепорт и смъртоносна буря.</p>
+    </div>
+    <div class="card" onclick="startGame('kai')">
+      <h3 style="color:#38bdf8;">⚡ Кай</h3>
+      <span class="tag" style="background:#0284c7;">БОЕЦ</span>
+      <div class="skin-active" id="label-kai">Скин: Стандартен</div>
+      <p>Бързи меле удари, енергиен импулс, скок напред и мълниеносен взрив.</p>
+    </div>
+    <div class="card" onclick="startGame('lyra')">
+      <h3 style="color:#f472b6;">🏹 Лира</h3>
+      <span class="tag" style="background:#db2777;">СТРЕЛЕЦ</span>
+      <div class="skin-active" id="label-lyra">Скин: Стандартен</div>
+      <p>Далекобойни стрели, пронизващ изстрел, отскок с щит и залп от копия.</p>
+    </div>
+    <div class="card" onclick="startGame('vorn')">
+      <h3 style="color:#fbbf24;">🛡️ Ворн</h3>
+      <span class="tag" style="background:#d97706;">ТАНК</span>
+      <div class="skin-active" id="label-vorn">Скин: Стандартен</div>
+      <p>Здрава броня, земен удар, защитен щит и зашеметяващ скок.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 4. SHOP МЕНЮ -->
+<div id="shopModal">
+  <div class="shop-head">
+    <div class="pts-pill">💎 Points: <span id="shopPtsVal">1200</span></div>
+    <div style="display:flex; gap:8px;">
+      <button class="bonus-btn" onclick="addTestPoints()">+1000 Points (Тест)</button>
+      <button class="close-shop" onclick="closeShop()">✖ Затвори</button>
+    </div>
+  </div>
+  <h2 style="color:#38bdf8; margin-bottom:4px;">🛒 HERO SKIN SHOP</h2>
+  <p style="font-size:12px; color:#94a3b8; margin-bottom:14px;">Обикновените скинове дават <b>+8 ATK</b>. <b>Zex LEGEND SKIN (20 € / 4000 Points)</b> сменя уменията и е <b>безплатен за теб</b>!</p>
+  <div class="shop-grid" id="shopGrid"></div>
+</div>
+
+<!-- 5. HUD И АРЕНА -->
+<div id="hud">
+  <div class="pill" id="stats">MID | LVL 1 | ATK 70 | K/D: 0/0</div>
+  <div class="pill" style="color:#38bdf8;">EXP · MID · GOLD · JUNGLE</div>
+  <div class="pill" id="cores">🔵 3200  vs  🔴 3200</div>
+</div>
+
+<div id="gameover">
+  <h2 id="endTitle">ПОБЕДА!</h2>
+  <p id="endSub">Вражеското ядро е унищожено.</p>
+  <button onclick="location.reload()">Играй отново</button>
+</div>
+
+<canvas id="game"></canvas>
+
+<script>
+//
