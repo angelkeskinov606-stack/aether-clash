@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Aether Fire: Battle Royale</title>
+  <title>Aether Fire: Ranked Battle Royale</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#090d16" />
   <style>
@@ -17,9 +17,9 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 20px; text-align: center;
     }
-    #splash h1 { font-size: 30px; font-weight: 900; color: #fb923c; letter-spacing: 2px; margin-bottom: 6px; }
-    #splash p { font-size: 13px; color: #cbd5e1; margin-bottom: 18px; max-width: 420px; }
-    .start-now-btn {
+    #splash h1 { font-size: 32px; font-weight: 900; color: #fb923c; letter-spacing: 2px; margin-bottom: 6px; }
+    #splash p { font-size: 13px; color: #cbd5e1; margin-bottom: 18px; max-width: 430px; }
+    .splash-btn {
       padding: 13px 28px; border: none; border-radius: 14px; font-size: 15px; font-weight: 900;
       background: linear-gradient(90deg, #f97316, #fde047); color: #1a0d00; cursor: pointer;
     }
@@ -53,19 +53,20 @@
 
     #lobby {
       position: fixed; inset: 0; z-index: 20; display: none;
-      background: radial-gradient(circle at center, #1d2438 0%, #090d16 100%);
-      flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at top, #271b3d 0%, #090d16 75%);
+      flex-direction: column; align-items: center; justify-content: space-between;
       padding: 14px; text-align: center; overflow-y: auto;
     }
     .top-bar {
-      width: 100%; max-width: 820px; display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+      width: 100%; max-width: 860px; display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap;
     }
     .pill-info {
       background: #111827; border: 1px solid #334155; padding: 6px 12px;
       border-radius: 99px; font-size: 12px; font-weight: 700;
     }
     .pts-info { border-color: #fde047; color: #fde047; }
+    .rank-info { border-color: #c084fc; color: #e9d5ff; }
     .shop-open-btn {
       background: linear-gradient(90deg, #f97316, #ec4899); border: none; color: #fff;
       padding: 7px 15px; border-radius: 99px; font-size: 12px; font-weight: 800; cursor: pointer;
@@ -74,16 +75,32 @@
       background: #1e293b; border: 1px solid #475569; color: #e2e8f0;
       padding: 6px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
-    #lobby h1 { font-size: 24px; color: #fb923c; margin-bottom: 4px; }
+
+    .lobby-center { width: 100%; max-width: 860px; margin: 8px 0; }
+    .mode-badge {
+      display: inline-block; background: rgba(251, 146, 60, 0.16); border: 1px solid #fb923c;
+      color: #fdba74; font-size: 11px; font-weight: 900; letter-spacing: 1.5px;
+      padding: 4px 12px; border-radius: 99px; margin-bottom: 6px;
+    }
+    #lobby h1 { font-size: 25px; color: #fff; margin-bottom: 4px; }
     #lobby p { font-size: 12px; color: #94a3b8; margin-bottom: 12px; }
-    .fighter-grid { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 860px; }
+
+    .fighter-grid { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
     .f-card {
       width: 195px; background: #111827; border: 2px solid #334155; border-radius: 14px;
-      padding: 12px; cursor: pointer;
+      padding: 11px; cursor: pointer; transition: border-color 0.15s, transform 0.15s;
     }
-    .f-card h3 { font-size: 15px; margin-bottom: 4px; }
-    .f-skin { font-size: 11px; color: #fde047; font-weight: 700; margin-bottom: 5px; }
+    .f-card.selected { border-color: #fb923c; background: #1e182b; transform: translateY(-2px); }
+    .f-card h3 { font-size: 15px; margin-bottom: 3px; }
+    .f-skin { font-size: 11px; color: #fde047; font-weight: 700; margin-bottom: 4px; }
     .f-card p { font-size: 11px; color: #cbd5e1; line-height: 1.3; }
+
+    .start-ranked-btn {
+      margin-top: 14px; padding: 14px 42px; border: none; border-radius: 16px;
+      font-size: 17px; font-weight: 900; letter-spacing: 1px;
+      background: linear-gradient(90deg, #f97316, #fde047); color: #190d00; cursor: pointer;
+      box-shadow: 0 0 24px rgba(249, 115, 22, 0.45);
+    }
 
     #shopScreen {
       position: fixed; inset: 0; z-index: 40; display: none;
@@ -112,9 +129,15 @@
 
     #hud {
       position: fixed; top: 8px; left: 12px; right: 12px; z-index: 10; display: none;
-      justify-content: space-between; align-items: center; pointer-events: none; font-size: 12px; font-weight: 700;
+      justify-content: space-between; align-items: center; pointer-events: none; font-size: 12px; font-weight: 700; gap: 6px;
     }
-    .hud-pill { background: rgba(17,24,39,0.88); border: 1px solid #334155; padding: 6px 11px; border-radius: 99px; }
+    .hud-pill { background: rgba(17,24,39,0.88); border: 1px solid #334155; padding: 6px 10px; border-radius: 99px; white-space: nowrap; }
+
+    #dropBanner {
+      position: fixed; top: 52px; left: 50%; transform: translateX(-50%); z-index: 15; display: none;
+      background: rgba(15, 23, 42, 0.92); border: 1px solid #38bdf8; color: #e0f2fe;
+      padding: 8px 16px; border-radius: 99px; font-size: 12px; font-weight: 800; text-align: center;
+    }
 
     #endBox {
       position: fixed; inset: 0; z-index: 30; display: none; background: rgba(9,13,22,0.92);
@@ -131,14 +154,14 @@
 
 <div id="splash">
   <h1>AETHER FIRE</h1>
-  <p>2D екшън арена в стил Free Fire: укрития, престрелки, лекуване и скинове за бойци.</p>
-  <button class="start-now-btn" onclick="proceedFromSplash()">ВЛЕЗ В ИГРАТА</button>
+  <p>Ranked Battle Royale: скок от самолет, парашут, свиваща се мъгла, укрития и скинове.</p>
+  <button class="splash-btn" onclick="proceedFromSplash()">КЪМ ЛОБИТО</button>
 </div>
 
 <div id="authScreen">
   <div class="auth-box">
     <h2>Вход в акаунт</h2>
-    <p>Избери Gmail или Apple, за да запазиш точките и скиновете си.</p>
+    <p>Избери Gmail или Apple, за да запазиш ранга, точките и скиновете си.</p>
     <div class="prov-row">
       <button class="prov-btn active" id="btnGmail" onclick="pickProv('Gmail')">Gmail</button>
       <button class="prov-btn" id="btnApple" onclick="pickProv('Apple')">Apple</button>
@@ -156,31 +179,39 @@
       <button class="switch-btn" onclick="doLogout()">Смени акаунт</button>
     </div>
     <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+      <div class="pill-info rank-info">Rank RP: <span id="rpCount">100</span></div>
       <div class="pill-info pts-info">Points: <span id="ptsCount">1500</span></div>
       <button class="shop-open-btn" onclick="openShop()">СКИНОВЕ (SHOP)</button>
     </div>
   </div>
 
-  <h1>ИЗБЕРИ БОЕЦ</h1>
-  <p>Натисни боец, за да влезеш в арената. Използвай укритията и лекуването!</p>
+  <div class="lobby-center">
+    <div class="mode-badge">RANKED BATTLE ROYALE · МЪГЛА И ПАРАШУТ</div>
+    <h1>ИЗБЕРИ БОЕЦ ЗА МАЧА</h1>
+    <p>Цъкни на боец, за да го избереш, и натисни START RANKED за скок от самолета.</p>
 
-  <div class="fighter-grid">
-    <div class="f-card" onclick="launchMatch('blaze')">
-      <h3 style="color:#fb923c;">Блейз (Assault)</h3>
-      <div class="f-skin" id="sk-blaze">Скин: Стандартен</div>
-      <p>Автомат с бърза стрелба, граната и лечебна аптечка.</p>
+    <div class="fighter-grid">
+      <div class="f-card selected" id="card-blaze" onclick="selectFighter('blaze')">
+        <h3 style="color:#fb923c;">Блейз (Assault)</h3>
+        <div class="f-skin" id="sk-blaze">Скин: Стандартен</div>
+        <p>Автомат с бърза стрелба, лечебна аптечка и тактическа стена.</p>
+      </div>
+      <div class="f-card" id="card-ghost" onclick="selectFighter('ghost')">
+        <h3 style="color:#c084fc;">Гоуст (Sniper/Rush)</h3>
+        <div class="f-skin" id="sk-ghost">Скин: Стандартен</div>
+        <p>Мощни изстрели, бърз спринт и защита с укритие.</p>
+      </div>
+      <div class="f-card" id="card-titan" onclick="selectFighter('titan')">
+        <h3 style="color:#38bdf8;">Титан (Defender)</h3>
+        <div class="f-skin" id="sk-titan">Скин: Стандартен</div>
+        <p>Тежка броня с повече HP, аптечка и барикада.</p>
+      </div>
     </div>
-    <div class="f-card" onclick="launchMatch('ghost')">
-      <h3 style="color:#c084fc;">Гоуст (Sniper/Rush)</h3>
-      <div class="f-skin" id="sk-ghost">Скин: Стандартен</div>
-      <p>Мощни изстрели, бърз спринт и тактическа стена.</p>
-    </div>
-    <div class="f-card" onclick="launchMatch('titan')">
-      <h3 style="color:#38bdf8;">Титан (Defender)</h3>
-      <div class="f-skin" id="sk-titan">Скин: Стандартен</div>
-      <p>Повече HP, енергиен щит и силен удар наблизо.</p>
-    </div>
+
+    <button class="start-ranked-btn" onclick="launchRankedMatch()">START RANKED</button>
   </div>
+
+  <div style="font-size:11px; color:#64748b;">AETHER FIRE · PARACHUTE DROP · SAFE ZONE</div>
 </div>
 
 <div id="shopScreen">
@@ -192,20 +223,22 @@
     </div>
   </div>
   <h2 style="color:#fb923c; margin-bottom:4px;">МАГАЗИН ЗА СКИНОВЕ</h2>
-  <p style="font-size:12px; color:#94a3b8; margin-bottom:14px;">Обикновените скинове дават <b>+8 DMG</b>. <b>Legend Skin (20 € / 4000 Points)</b> дава <b>+16 DMG</b> и златни изстрели.</p>
+  <p style="font-size:12px; color:#94a3b8; margin-bottom:14px;">Обикновените скинове дават <b>+8 DMG</b>. <b>Legend Skin (20 € / 4000 Points)</b> дава <b>+16 DMG</b> и златна броня.</p>
   <div class="shop-list" id="shopList"></div>
 </div>
 
 <div id="hud">
   <div class="hud-pill" id="hudHp">HP: 100/100</div>
-  <div class="hud-pill" id="hudAlive">Врагове останали: 4</div>
-  <div class="hud-pill" id="hudKills">Убийства: 0</div>
+  <div class="hud-pill" id="hudPhase">ФАЗА: САМОЛЕТ</div>
+  <div class="hud-pill" id="hudAlive">Живи: 5</div>
 </div>
 
+<div id="dropBanner">Летене със самолет — натисни JUMP за скок с парашут!</div>
+
 <div id="endBox">
-  <h2 id="endHeading">БОЯХ (BOOYAH!)</h2>
-  <p id="endDetail">Всички противници са елиминирани.</p>
-  <button onclick="location.reload()">Обратно в лобито</button>
+  <h2 id="endHeading">BOOYAH! ПОБЕДА</h2>
+  <p id="endDetail">Последен оцелял на арената.</p>
+  <button onclick="returnToLobby()">Обратно в лобито</button>
 </div>
 
 <canvas id="game"></canvas>
@@ -216,427 +249,7 @@ let user = null;
 try { user = JSON.parse(localStorage.getItem('af_user') || 'null'); } catch (e) {}
 
 const SKINS = [
-  { id: 's_blaze', hero: 'blaze', name: 'Inferno Striker', tier: 'COMMON', cost: 600,  eur: null,   dmg: 8,  col: '#ef4444', shot: '#fca5a5', desc: 'Огнен скин за Блейз (+8 DMG).' },
-  { id: 's_ghost', hero: 'ghost', name: 'Neon Phantom',    tier: 'COMMON', cost: 600,  eur: null,   dmg: 8,  col: '#a855f7', shot: '#e9d5ff', desc: 'Неонов скин за Гоуст (+8 DMG).' },
-  { id: 's_titan', hero: 'titan', name: 'Arctic Guard',    tier: 'COMMON', cost: 600,  eur: null,   dmg: 8,  col: '#06b6d4', shot: '#a5f3fc', desc: 'Леден скин за Титан (+8 DMG).' },
-  { id: 's_legend',hero: 'blaze', name: 'Shadow Flame',    tier: 'LEGEND', cost: 4000, eur: '20 €', dmg: 16, col: '#fde047', shot: '#fde047', desc: 'LEGEND SKIN: +16 DMG и златни изстрели.' }
-];
-
-let profile = { points: 1500, owned: [], equipped: { blaze: null, ghost: null, titan: null } };
-
-function isVip(mail) {
-  return Boolean(mail && mail.toLowerCase().indexOf('angelkeskinov606') !== -1);
-}
-
-function loadProfile() {
-  if (!user) return;
-  try {
-    const k = 'af_prof_' + encodeURIComponent(user.email.toLowerCase());
-    const saved = JSON.parse(localStorage.getItem(k) || 'null');
-    if (saved) profile = saved;
-  } catch (e) {}
-  if (isVip(user.email)) {
-    if (profile.owned.indexOf('s_legend') === -1) profile.owned.push('s_legend');
-    profile.equipped.blaze = 's_legend';
-  }
-  saveProfile();
-}
-
-function saveProfile() {
-  if (!user) return;
-  try {
-    const k = 'af_prof_' + encodeURIComponent(user.email.toLowerCase());
-    localStorage.setItem(k, JSON.stringify(profile));
-  } catch (e) {}
-  refreshLobbyUI();
-}
-
-function proceedFromSplash() {
-  document.getElementById('splash').style.display = 'none';
-  if (user) {
-    loadProfile();
-    document.getElementById('lobby').style.display = 'flex';
-    refreshLobbyUI();
-  } else {
-    document.getElementById('authScreen').style.display = 'flex';
-  }
-}
-
-function pickProv(p) {
-  prov = p;
-  document.getElementById('btnGmail').classList.toggle('active', p === 'Gmail');
-  document.getElementById('btnApple').classList.toggle('active', p === 'Apple');
-}
-
-function doLogin() {
-  const val = (document.getElementById('emailField').value || '').trim();
-  if (!val || val.indexOf('@') === -1) { alert('Въведи валиден имейл.'); return; }
-  user = { provider: prov, email: val };
-  try { localStorage.setItem('af_user', JSON.stringify(user)); } catch (e) {}
-  loadProfile();
-  document.getElementById('authScreen').style.display = 'none';
-  document.getElementById('lobby').style.display = 'flex';
-  refreshLobbyUI();
-}
-
-function doLogout() {
-  user = null;
-  try { localStorage.removeItem('af_user'); } catch (e) {}
-  document.getElementById('lobby').style.display = 'none';
-  document.getElementById('authScreen').style.display = 'flex';
-}
-
-function givePts() { profile.points += 1000; saveProfile(); drawShop(); }
-function openShop() { document.getElementById('shopScreen').style.display = 'flex'; drawShop(); }
-function closeShop() { document.getElementById('shopScreen').style.display = 'none'; }
-
-function refreshLobbyUI() {
-  document.getElementById('ptsCount').textContent = profile.points;
-  document.getElementById('shopPts').textContent = profile.points;
-  if (user) {
-    document.getElementById('userLabel').textContent = user.provider + ': ' + user.email + (isVip(user.email) ? ' [VIP]' : '');
-  }
-  const hs = ['blaze', 'ghost', 'titan'];
-  for (let i = 0; i < hs.length; i++) {
-    const h = hs[i];
-    let sk = null;
-    for (let j = 0; j < SKINS.length; j++) if (SKINS[j].id === profile.equipped[h]) sk = SKINS[j];
-    document.getElementById('sk-' + h).textContent = sk ? ('Скин: ' + sk.name + ' (+' + sk.dmg + ' DMG)') : 'Скин: Стандартен';
-  }
-}
-
-function drawShop() {
-  const box = document.getElementById('shopList');
-  box.innerHTML = '';
-  const vip = user && isVip(user.email);
-  for (let i = 0; i < SKINS.length; i++) {
-    const s = SKINS[i];
-    const free = s.id === 's_legend' && vip;
-    const owned = profile.owned.indexOf(s.id) !== -1 || free;
-    const on = profile.equipped[s.hero] === s.id;
-    const leg = s.tier === 'LEGEND';
-    let label = 'КУПИ (' + s.cost + ')';
-    if (on) label = 'ОБЛЕЧЕН';
-    else if (owned) label = 'ИЗБЕРИ СКИНА';
-    else if (free) label = 'БЕЗПЛАТНО';
-    const price = leg ? (free ? 'БЕЗПЛАТЕН' : s.eur + ' / ' + s.cost) : (s.cost + ' Pts');
-    const div = document.createElement('div');
-    div.className = 's-card' + (leg ? ' leg' : '');
-    div.innerHTML =
-      '<div style="font-size:10px;font-weight:900;color:' + (leg ? '#fde047' : '#38bdf8') + ';">' + (leg ? 'LEGEND SKIN' : 'SKIN') + ' · ' + price + '</div>' +
-      '<h4>' + s.name + '</h4>' +
-      '<div class="s-dmg">+' + s.dmg + ' DMG</div>' +
-      '<p>' + s.desc + '</p>' +
-      '<button class="s-btn ' + (on ? 'on' : '') + '" onclick="clickSkin(\'' + s.id + '\')">' + label + '</button>';
-    box.appendChild(div);
-  }
-}
-
-function clickSkin(id) {
-  let s = null;
-  for (let i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) s = SKINS[i];
-  if (!s) return;
-  const free = s.id === 's_legend' && user && isVip(user.email);
-  if (profile.owned.indexOf(id) !== -1 || free) {
-    if (profile.owned.indexOf(id) === -1) profile.owned.push(id);
-    profile.equipped[s.hero] = profile.equipped[s.hero] === id ? null : id;
-    saveProfile();
-    drawShop();
-    return;
-  }
-  if (profile.points < s.cost) { alert('Недостатъчно Points.'); return; }
-  profile.points -= s.cost;
-  profile.owned.push(id);
-  profile.equipped[s.hero] = id;
-  saveProfile();
-  drawShop();
-}
-
-const canvas = document.getElementById('game');
-const ctx = canvas.getContext('2d');
-let W = canvas.width = window.innerWidth;
-let H = canvas.height = window.innerHeight;
-window.addEventListener('resize', function () { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
-
-const WORLD_W = 2000, WORLD_H = 1400;
-const STATS = {
-  blaze: { hp: 220, spd: 250, dmg: 24, col: '#fb923c', shot: '#fdba74' },
-  ghost: { hp: 185, spd: 280, dmg: 32, col: '#c084fc', shot: '#e9d5ff' },
-  titan: { hp: 310, spd: 215, dmg: 20, col: '#38bdf8', shot: '#7dd3fc' }
-};
-
-let active = false, prevT = 0, kills = 0, healCd = 0;
-let me = null, bots = [], walls = [], bullets = [];
-let cam = { x: 0, y: 0 };
-let stick = { down: false, id: null, bx: 105, by: H - 105, dx: 0, dy: 0 };
-
-function getPads() {
-  const rx = W - 82, ry = H - 82;
-  return [
-    { id: 0, txt: 'FIRE', x: rx,      y: ry,      r: 38, col: '#ef4444' },
-    { id: 1, txt: 'HEAL', x: rx - 88, y: ry + 8,  r: 28, col: '#22c55e' },
-    { id: 2, txt: 'WALL', x: rx - 65, y: ry - 66, r: 28, col: '#38bdf8' }
-  ];
-}
-
-canvas.addEventListener('touchstart', function (e) {
-  e.preventDefault();
-  for (let i = 0; i < e.changedTouches.length; i++) {
-    const t = e.changedTouches[i];
-    if (t.clientX < W * 0.45 && !stick.down) {
-      stick.down = true; stick.id = t.identifier; stick.bx = t.clientX; stick.by = t.clientY; stick.dx = 0; stick.dy = 0;
-    } else {
-      const pads = getPads();
-      for (let p = 0; p < pads.length; p++) {
-        if (Math.hypot(t.clientX - pads[p].x, t.clientY - pads[p].y) <= pads[p].r + 14) pressPad(pads[p].id);
-      }
-    }
-  }
-}, { passive: false });
-
-canvas.addEventListener('touchmove', function (e) {
-  e.preventDefault();
-  for (let i = 0; i < e.changedTouches.length; i++) {
-    const t = e.changedTouches[i];
-    if (stick.down && t.identifier === stick.id) {
-      const vx = t.clientX - stick.bx, vy = t.clientY - stick.by;
-      const d = Math.hypot(vx, vy) || 1;
-      stick.dx = (vx / d) * Math.min(d, 48) / 48;
-      stick.dy = (vy / d) * Math.min(d, 48) / 48;
-    }
-  }
-}, { passive: false });
-
-canvas.addEventListener('touchend', function (e) {
-  for (let i = 0; i < e.changedTouches.length; i++) {
-    if (stick.down && e.changedTouches[i].identifier === stick.id) { stick.down = false; stick.dx = 0; stick.dy = 0; }
-  }
-});
-
-canvas.addEventListener('mousedown', function (e) {
-  const pads = getPads();
-  for (let p = 0; p < pads.length; p++) {
-    if (Math.hypot(e.clientX - pads[p].x, e.clientY - pads[p].y) <= pads[p].r + 10) pressPad(pads[p].id);
-  }
-});
-
-function launchMatch(heroId) {
-  document.getElementById('lobby').style.display = 'none';
-  document.getElementById('hud').style.display = 'flex';
-  const st = STATS[heroId];
-  let sk = null;
-  for (let i = 0; i < SKINS.length; i++) if (SKINS[i].id === profile.equipped[heroId]) sk = SKINS[i];
-
-  me = {
-    x: 220, y: WORLD_H / 2, r: 20,
-    hp: st.hp, maxHp: st.hp, spd: st.spd,
-    dmg: st.dmg + (sk ? sk.dmg : 0),
-    col: sk ? sk.col : st.col,
-    shotCol: sk ? sk.shot : st.shot,
-    fireCd: 0, aimX: 1, aimY: 0
-  };
-
-  walls = [
-    { x: 520, y: 420, w: 46, h: 160, hp: 220 },
-    { x: 960, y: 780, w: 160, h: 46, hp: 220 },
-    { x: 1420, y: 460, w: 46, h: 160, hp: 220 },
-    { x: 1180, y: 260, w: 140, h: 46, hp: 220 }
-  ];
-
-  bots = [
-    { x: 1550, y: 320, r: 20, hp: 160, maxHp: 160, spd: 165, dmg: 16, fireCd: 1.0, alive: true },
-    { x: 1650, y: 720, r: 20, hp: 160, maxHp: 160, spd: 165, dmg: 16, fireCd: 1.2, alive: true },
-    { x: 1480, y: 1080, r: 20, hp: 160, maxHp: 160, spd: 165, dmg: 16, fireCd: 1.1, alive: true },
-    { x: 950,  y: 350, r: 20, hp: 160, maxHp: 160, spd: 165, dmg: 16, fireCd: 1.3, alive: true }
-  ];
-
-  bullets = [];
-  kills = 0;
-  healCd = 0;
-  active = true;
-  prevT = performance.now();
-  requestAnimationFrame(frame);
-}
-
-function pressPad(id) {
-  if (!active || !me || me.hp <= 0) return;
-  if (id === 0 && me.fireCd <= 0) {
-    me.fireCd = 0.24;
-    let target = null, best = 650;
-    for (let i = 0; i < bots.length; i++) {
-      if (!bots[i].alive) continue;
-      const d = Math.hypot(bots[i].x - me.x, bots[i].y - me.y);
-      if (d < best) { best = d; target = bots[i]; }
-    }
-    const ang = target ? Math.atan2(target.y - me.y, target.x - me.x) : Math.atan2(me.aimY, me.aimX);
-    bullets.push({ fromPlayer: true, x: me.x, y: me.y, vx: Math.cos(ang) * 680, vy: Math.sin(ang) * 680, dmg: me.dmg, col: me.shotCol, life: 0.9 });
-  } else if (id === 1 && healCd <= 0) {
-    healCd = 6;
-    me.hp = Math.min(me.maxHp, me.hp + 75);
-  } else if (id === 2) {
-    walls.push({ x: me.x + Math.cos(Math.atan2(me.aimY, me.aimX)) * 42 - 22, y: me.y + Math.sin(Math.atan2(me.aimY, me.aimX)) * 42 - 22, w: 44, h: 44, hp: 180 });
-  }
-}
-
-function frame(now) {
-  if (!active) return;
-  const dt = Math.min(0.05, (now - prevT) / 1000);
-  prevT = now;
-
-  me.fireCd = Math.max(0, me.fireCd - dt);
-  healCd = Math.max(0, healCd - dt);
-
-  const len = Math.hypot(stick.dx, stick.dy);
-  if (len > 0.05) {
-    me.aimX = stick.dx / len;
-    me.aimY = stick.dy / len;
-    me.x = Math.max(30, Math.min(WORLD_W - 30, me.x + stick.dx * me.spd * dt));
-    me.y = Math.max(30, Math.min(WORLD_H - 30, me.y + stick.dy * me.spd * dt));
-  }
-
-  let aliveCount = 0;
-  for (let i = 0; i < bots.length; i++) {
-    const b = bots[i];
-    if (!b.alive) continue;
-    aliveCount++;
-    b.fireCd -= dt;
-    const d = Math.hypot(me.x - b.x, me.y - b.y);
-    if (d > 240) {
-      b.x += ((me.x - b.x) / d) * b.spd * dt;
-      b.y += ((me.y - b.y) / d) * b.spd * dt;
-    } else if (b.fireCd <= 0) {
-      b.fireCd = 1.15;
-      const ang = Math.atan2(me.y - b.y, me.x - b.x);
-      bullets.push({ fromPlayer: false, x: b.x, y: b.y, vx: Math.cos(ang) * 440, vy: Math.sin(ang) * 440, dmg: b.dmg, col: '#f87171', life: 1.1 });
-    }
-  }
-
-  for (let i = 0; i < bullets.length; i++) {
-    const p = bullets[i];
-    p.x += p.vx * dt;
-    p.y += p.vy * dt;
-    p.life -= dt;
-
-    for (let w = 0; w < walls.length; w++) {
-      const wl = walls[w];
-      if (wl.hp > 0 && p.x > wl.x && p.x < wl.x + wl.w && p.y > wl.y && p.y < wl.y + wl.h) {
-        wl.hp -= p.dmg;
-        p.life = 0;
-        break;
-      }
-    }
-    if (p.life <= 0) continue;
-
-    if (p.fromPlayer) {
-      for (let j = 0; j < bots.length; j++) {
-        const b = bots[j];
-        if (b.alive && Math.hypot(p.x - b.x, p.y - b.y) < b.r + 6) {
-          b.hp -= p.dmg;
-          p.life = 0;
-          if (b.hp <= 0) {
-            b.alive = false;
-            kills++;
-            profile.points += 80;
-            saveProfile();
-          }
-          break;
-        }
-      }
-    } else if (Math.hypot(p.x - me.x, p.y - me.y) < me.r + 6) {
-      me.hp -= p.dmg;
-      p.life = 0;
-    }
-  }
-
-  bullets = bullets.filter(function (p) { return p.life > 0; });
-  walls = walls.filter(function (wl) { return wl.hp > 0; });
-
-  cam.x = Math.max(0, Math.min(WORLD_W - W, me.x - W / 2));
-  cam.y = Math.max(0, Math.min(WORLD_H - H, me.y - H / 2));
-
-  document.getElementById('hudHp').textContent = 'HP: ' + Math.max(0, Math.ceil(me.hp)) + '/' + me.maxHp;
-  document.getElementById('hudAlive').textContent = 'Врагове останали: ' + aliveCount;
-  document.getElementById('hudKills').textContent = 'Убийства: ' + kills;
-
-  if (me.hp <= 0 || aliveCount === 0) {
-    active = false;
-    document.getElementById('endBox').style.display = 'flex';
-    if (aliveCount === 0) {
-      profile.points += 250;
-      saveProfile();
-      document.getElementById('endHeading').textContent = 'BOOYAH! ПОБЕДА';
-      document.getElementById('endDetail').textContent = 'Убийства: ' + kills + ' | Бонус +250 Points (Общо: ' + profile.points + ')';
-    } else {
-      document.getElementById('endHeading').textContent = 'ЕЛИМИНИРАН';
-      document.getElementById('endDetail').textContent = 'Убийства: ' + kills + ' | Общо Points: ' + profile.points;
-    }
-  }
-
-  renderScene();
-  requestAnimationFrame(frame);
-}
-
-function renderScene() {
-  ctx.clearRect(0, 0, W, H);
-  ctx.save();
-  ctx.translate(-cam.x, -cam.y);
-
-  ctx.fillStyle = '#14261c';
-  ctx.fillRect(0, 0, WORLD_W, WORLD_H);
-  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-  ctx.lineWidth = 1;
-  for (let gx = 0; gx < WORLD_W; gx += 100) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, WORLD_H); ctx.stroke(); }
-  for (let gy = 0; gy < WORLD_H; gy += 100) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(WORLD_W, gy); ctx.stroke(); }
-
-  for (let i = 0; i < walls.length; i++) {
-    const wl = walls[i];
-    ctx.fillStyle = '#475569';
-    ctx.fillRect(wl.x, wl.y, wl.w, wl.h);
-    ctx.strokeStyle = '#94a3b8';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(wl.x, wl.y, wl.w, wl.h);
-  }
-
-  for (let i = 0; i < bots.length; i++) {
-    const b = bots[i];
-    if (!b.alive) continue;
-    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-    ctx.fillStyle = '#ef4444'; ctx.fill();
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(b.x - 22, b.y - 30, 44, 5);
-    ctx.fillStyle = '#f87171'; ctx.fillRect(b.x - 22, b.y - 30, 44 * Math.max(0, b.hp / b.maxHp), 5);
-  }
-
-  if (me && me.hp > 0) {
-    ctx.beginPath(); ctx.arc(me.x, me.y, me.r, 0, Math.PI * 2);
-    ctx.fillStyle = me.col; ctx.fill();
-    ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke();
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(me.x - 24, me.y - 32, 48, 6);
-    ctx.fillStyle = '#22c55e'; ctx.fillRect(me.x - 24, me.y - 32, 48 * Math.max(0, me.hp / me.maxHp), 6);
-  }
-
-  for (let i = 0; i < bullets.length; i++) {
-    const p = bullets[i];
-    ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
-    ctx.fillStyle = p.col; ctx.fill();
-  }
-  ctx.restore();
-
-  if (active) {
-    ctx.beginPath(); ctx.arc(stick.bx, stick.by, 48, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill();
-    ctx.beginPath(); ctx.arc(stick.bx + stick.dx * 40, stick.by + stick.dy * 40, 22, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(251,146,60,0.75)'; ctx.fill();
-
-    const pads = getPads();
-    for (let i = 0; i < pads.length; i++) {
-      const pd = pads[i];
-      ctx.beginPath(); ctx.arc(pd.x, pd.y, pd.r, 0, Math.PI * 2);
-      ctx.fillStyle = pd.col; ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(pd.txt, pd.x, pd.y);
-    }
-  }
-}
-</script>
-</body>
-</html>
+  { id: 's_blaze', hero: 'blaze', name: 'Inferno Striker', tier: 'COMMON', cost: 600,  eur: null,   dmg: 8,  col: '#ef4444', vest: '#991b1b', gun: '#fde047', shot: '#fca5a5', desc: 'Огнен скин за Блейз (+8 DMG).' },
+  { id: 's_ghost', hero: 'ghost', name: 'Neon Phantom',    tier: 'COMMON', cost: 600,  eur: null,   dmg: 8,  col: '#a855f7', vest: '#6b21a8', gun: '#38bdf8', shot: '#e9d5ff', desc: 'Неонов скин за Гоуст (+8 DMG).' },
+  { id: 's_titan', hero: 'titan', name: 'Arctic Guard',    tier: 'COMMON', cost: 600,  eur: null,   dmg: 8,  col: '#06b6d4', vest: '#155e75', gun: '#e2e8f0', shot: '#a5f3fc', desc: 'Леден скин за Титан (+8 DMG).' },
+  { id: 's_legend',hero: 'blaze', name: 'Shadow Flame',    tier: 'LEGEND', cost: 4000, eur: '20 €', dmg: 16, col: '#fde047', vest
