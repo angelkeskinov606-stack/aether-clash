@@ -11,7 +11,6 @@
     html, body { width: 100%; height: 100%; overflow: hidden; background: #070a12; font-family: system-ui, -apple-system, sans-serif; color: #fff; }
     canvas#game { display: block; width: 100%; height: 100%; touch-action: none; }
 
-    /* 1. ЕКРАН ЗА ЗАРЕЖДАНЕ (WELCOME + ЖИВ LEGEND SKIN) */
     #loader {
       position: fixed; inset: 0; z-index: 50;
       background: radial-gradient(circle at center, #1b153a 0%, #070a12 100%);
@@ -19,15 +18,11 @@
       padding: 18px 16px 24px; text-align: center;
     }
     .top-load { width: 100%; max-width: 520px; }
-    .welcome-txt {
-      font-size: 32px; font-weight: 900; letter-spacing: 4px;
-      background: linear-gradient(90deg, #38bdf8, #fde047, #f472b6);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
+    .welcome-txt { font-size: 32px; font-weight: 900; letter-spacing: 4px; color: #fde047; }
     .welcome-bg { font-size: 13px; font-weight: 700; color: #e2e8f0; letter-spacing: 1px; margin-top: 2px; }
     .net-status { font-size: 11px; color: #94a3b8; margin: 6px 0 8px; }
     .bar-wrap { width: 100%; height: 10px; background: rgba(30,41,59,0.9); border: 1px solid #334155; border-radius: 99px; overflow: hidden; }
-    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #a855f7, #fde047, #38bdf8); transition: width 0.12s linear; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #a855f7, #fde047, #38bdf8); }
     .load-sub { font-size: 11px; color: #cbd5e1; margin-top: 5px; }
 
     .showcase-box { display: flex; flex-direction: column; align-items: center; }
@@ -35,13 +30,9 @@
       font-size: 15px; font-weight: 900; letter-spacing: 3px; color: #fde047;
       background: rgba(253,224,71,0.12); border: 1px solid #fde047;
       padding: 4px 16px; border-radius: 99px; margin-bottom: 6px;
-      box-shadow: 0 0 18px rgba(253,224,71,0.45);
-      animation: pulseBadge 1.4s infinite alternate;
     }
-    @keyframes pulseBadge { from { transform: scale(0.97); } to { transform: scale(1.05); } }
-    #skinPreview { width: 230px; height: 230px; }
+    #skinPreview { width: 220px; height: 220px; }
 
-    /* 2. ВХОД ПРЕЗ GMAIL ИЛИ APPLE */
     #authScreen {
       position: fixed; inset: 0; z-index: 45;
       background: radial-gradient(circle at center, #141e38 0%, #070a12 100%);
@@ -49,7 +40,7 @@
       padding: 18px; text-align: center;
     }
     .auth-box {
-      width: 100%; max-width: 390px; background: rgba(15,23,42,0.92);
+      width: 100%; max-width: 390px; background: rgba(15,23,42,0.95);
       border: 1px solid #334155; border-radius: 18px; padding: 20px;
     }
     .auth-box h2 { color: #38bdf8; font-size: 22px; margin-bottom: 6px; }
@@ -66,12 +57,10 @@
     }
     .login-submit {
       width: 100%; padding: 12px; border: none; border-radius: 12px;
-      background: linear-gradient(90deg, #38bdf8, #a855f7); color: #fff;
-      font-weight: 900; font-size: 14px; cursor: pointer;
+      background: #38bdf8; color: #061322; font-weight: 900; font-size: 14px; cursor: pointer;
     }
     .vip-hint { font-size: 11px; color: #4ade80; margin-top: 10px; line-height: 1.35; }
 
-    /* 3. ГЛАВНО МЕНЮ */
     #menu {
       position: fixed; inset: 0; background: radial-gradient(circle at center, #16213e 0%, #0b0f19 100%);
       display: none; flex-direction: column; align-items: center; justify-content: center;
@@ -81,22 +70,10 @@
       width: 100%; max-width: 820px; display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 8px; gap: 8px; flex-wrap: wrap;
     }
-    .acc-pill {
-      background: rgba(15,23,42,0.9); border: 1px solid #38bdf8; color: #e2e8f0;
-      padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
-    }
-    .pts-pill {
-      background: rgba(15,23,42,0.9); border: 1px solid #fde047; color: #fde047;
-      padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 800;
-    }
-    .shop-btn {
-      background: linear-gradient(135deg, #f59e0b, #ec4899); border: none; color: #fff;
-      padding: 7px 16px; border-radius: 99px; font-size: 12px; font-weight: 800; cursor: pointer;
-    }
-    .logout-btn {
-      background: #1e293b; border: 1px solid #475569; color: #cbd5e1;
-      padding: 6px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
+    .acc-pill { background: rgba(15,23,42,0.9); border: 1px solid #38bdf8; color: #e2e8f0; padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; }
+    .pts-pill { background: rgba(15,23,42,0.9); border: 1px solid #fde047; color: #fde047; padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 800; }
+    .shop-btn { background: #f59e0b; border: none; color: #1a1000; padding: 7px 16px; border-radius: 99px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .logout-btn { background: #1e293b; border: 1px solid #475569; color: #cbd5e1; padding: 6px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; cursor: pointer; }
     #menu h1 { font-size: 23px; letter-spacing: 1px; color: #38bdf8; margin-bottom: 3px; }
     #menu p { font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
     .roles { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
@@ -109,42 +86,30 @@
     .heroes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 860px; }
     .card {
       background: rgba(30,41,59,0.88); border: 2px solid #334155; border-radius: 14px; padding: 11px; width: 195px;
-      cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+      cursor: pointer;
     }
-    .card:active, .card:hover { transform: scale(1.03); border-color: #38bdf8; }
     .card h3 { font-size: 15px; margin-bottom: 4px; }
     .tag { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 99px; margin-bottom: 5px; font-weight: 700; }
     .skin-active { font-size: 11px; color: #fde047; font-weight: 700; margin-bottom: 4px; }
     .card p { font-size: 11px; color: #cbd5e1; line-height: 1.3; }
 
-    /* 4. SHOP МЕНЮ */
     #shopModal {
       position: fixed; inset: 0; background: rgba(6,10,20,0.95); z-index: 40;
       display: none; flex-direction: column; align-items: center; padding: 16px; overflow-y: auto;
     }
-    .shop-head {
-      width: 100%; max-width: 840px; display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; gap: 8px; flex-wrap: wrap;
-    }
+    .shop-head { width: 100%; max-width: 840px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; flex-wrap: wrap; }
     .close-shop { background: #334155; color: #fff; border: none; padding: 8px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }
     .bonus-btn { background: #10b981; color: #052e16; border: none; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .shop-grid { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; max-width: 860px; }
     .skin-card { background: #111827; border: 2px solid #334155; border-radius: 14px; padding: 12px; width: 198px; text-align: center; }
-    .skin-card.legend {
-      border-color: #fde047; background: linear-gradient(180deg, #271c45 0%, #111827 100%);
-      box-shadow: 0 0 22px rgba(253,224,71,0.35);
-    }
+    .skin-card.legend { border-color: #fde047; background: #271c45; }
     .skin-card h4 { font-size: 15px; margin: 4px 0; }
     .skin-card .stat { font-size: 12px; color: #4ade80; font-weight: 800; margin-bottom: 6px; }
     .skin-card p { font-size: 11px; color: #cbd5e1; margin-bottom: 10px; line-height: 1.3; }
-    .buy-btn {
-      width: 100%; padding: 8px; border: none; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer;
-      background: #38bdf8; color: #082f49;
-    }
-    .skin-card.legend .buy-btn { background: linear-gradient(90deg, #fde047, #f59e0b); color: #1f1300; }
-    .buy-btn.equipped { background: #22c55e !important; color: #052e16 !important; }
+    .buy-btn { width: 100%; padding: 8px; border: none; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; background: #38bdf8; color: #082f49; }
+    .skin-card.legend .buy-btn { background: #fde047; color: #1f1300; }
+    .buy-btn.equipped { background: #22c55e; color: #052e16; }
 
-    /* 5. HUD И КРАЙ */
     #hud {
       position: fixed; top: 8px; left: 12px; right: 12px; display: none; justify-content: space-between; align-items: center;
       pointer-events: none; z-index: 10; font-size: 12px; font-weight: 700; gap: 6px;
@@ -155,49 +120,43 @@
       align-items: center; justify-content: center; z-index: 30; text-align: center; padding: 20px;
     }
     #gameover h2 { font-size: 32px; margin-bottom: 10px; }
-    #gameover button {
-      margin-top: 14px; padding: 12px 26px; font-size: 16px; font-weight: 700; border: none; border-radius: 12px;
-      background: #38bdf8; color: #0b0f19; cursor: pointer;
-    }
+    #gameover button { margin-top: 14px; padding: 12px 26px; font-size: 16px; font-weight: 700; border: none; border-radius: 12px; background: #38bdf8; color: #0b0f19; cursor: pointer; }
   </style>
 </head>
 <body>
 
-<!-- 1. ЗАРЕЖДАНЕ С WELCOME + ЖИВ LEGEND SKIN НА ZEX -->
 <div id="loader">
   <div class="top-load">
     <div class="welcome-txt">WELCOME</div>
     <div class="welcome-bg">ДОБРЕ ДОШЛИ В AETHER CLASH: LEGENDS</div>
-    <div class="net-status" id="netStatus">🌐 Проверка на интернет връзката и ресурсите...</div>
+    <div class="net-status" id="netStatus">Проверка на интернет връзката и ресурсите...</div>
     <div class="bar-wrap"><div class="bar-fill" id="loadBar"></div></div>
     <div class="load-sub" id="loadText">Зареждане на арената и героя Zex... 0%</div>
   </div>
 
   <div class="showcase-box">
     <div class="legend-badge">LEGEND SKIN</div>
-    <canvas id="skinPreview" width="260" height="260"></canvas>
-    <div style="font-size:13px; color:#fde047; font-weight:800;">🗡️ Zex — Eclipse Phantom (+15 ATK · 20 € / Безплатен за теб)</div>
+    <canvas id="skinPreview" width="220" height="220"></canvas>
+    <div style="font-size:13px; color:#fde047; font-weight:800;">Zex — Eclipse Phantom (+15 ATK · 20 € / Безплатен за теб)</div>
   </div>
 
   <div style="font-size:11px; color:#64748b;">AETHER CLASH: LEGENDS · EXP / MID / ROAM / JUNGLE</div>
 </div>
 
-<!-- 2. ВХОД С GMAIL ИЛИ APPLE (ПАЗИ АКАУНТА) -->
 <div id="authScreen">
   <div class="auth-box">
     <h2>Вход в акаунт</h2>
     <p>Влез с Gmail или Apple, за да се запазят точките, скиновете и прогресът ти.</p>
     <div class="provider-row">
-      <button class="prov-btn active" id="provGmail" onclick="setProvider('Gmail')">📧 Gmail</button>
-      <button class="prov-btn" id="provApple" onclick="setProvider('Apple')"> Apple</button>
+      <button class="prov-btn active" id="provGmail" onclick="setProvider('Gmail')">Gmail</button>
+      <button class="prov-btn" id="provApple" onclick="setProvider('Apple')">Apple</button>
     </div>
     <input class="auth-input" id="accEmail" type="email" placeholder="Въведи Gmail или Apple имейл..." />
     <button class="login-submit" onclick="loginAccount()">Продължи и запази акаунта</button>
-    <div class="vip-hint">★ Ако влезеш с твоя имейл (съдържащ <b>angelkeskinov606</b>), Legend скинът на Zex се отключва <b>напълно безплатно</b>!</div>
+    <div class="vip-hint">Ако влезеш с твоя имейл (съдържащ <b>angelkeskinov606</b>), Legend скинът на Zex се отключва <b>напълно безплатно</b>!</div>
   </div>
 </div>
 
-<!-- 3. ГЛАВНО МЕНЮ -->
 <div id="menu">
   <div class="top-nav">
     <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
@@ -205,8 +164,8 @@
       <button class="logout-btn" onclick="logoutAccount()">Смени акаунт</button>
     </div>
     <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-      <div class="pts-pill">💎 Points: <span id="ptsVal">1200</span></div>
-      <button class="shop-btn" onclick="openShop()">🛒 SHOP</button>
+      <div class="pts-pill">Points: <span id="ptsVal">1200</span></div>
+      <button class="shop-btn" onclick="openShop()">SHOP</button>
     </div>
   </div>
 
@@ -214,33 +173,33 @@
   <p>Избери роля и герой, за да свалиш Червеното ядро!</p>
 
   <div class="roles" id="roleBar">
-    <button class="role-btn" data-role="EXP" onclick="selectRole('EXP')">⚔️ EXP (Горе)</button>
-    <button class="role-btn active" data-role="MID" onclick="selectRole('MID')">✨ MID (Център)</button>
-    <button class="role-btn" data-role="ROAM" onclick="selectRole('ROAM')">🛡️ ROAM (Поддръжка)</button>
-    <button class="role-btn" data-role="JUNGLE" onclick="selectRole('JUNGLE')">🌿 JUNGLE (Джунгла)</button>
+    <button class="role-btn" data-role="EXP" onclick="selectRole('EXP')">EXP (Горе)</button>
+    <button class="role-btn active" data-role="MID" onclick="selectRole('MID')">MID (Център)</button>
+    <button class="role-btn" data-role="ROAM" onclick="selectRole('ROAM')">ROAM (Поддръжка)</button>
+    <button class="role-btn" data-role="JUNGLE" onclick="selectRole('JUNGLE')">JUNGLE (Джунгла)</button>
   </div>
 
   <div class="heroes">
     <div class="card" onclick="startGame('zex')">
-      <h3 style="color:#c084fc;">🗡️ Zex</h3>
+      <h3 style="color:#c084fc;">Zex</h3>
       <span class="tag" style="background:#7e22ce;">АСАСИН</span>
       <div class="skin-active" id="label-zex">Скин: Стандартен</div>
       <p>Светкавичен асасин: сенчест нож, блинк телепорт и смъртоносна буря.</p>
     </div>
     <div class="card" onclick="startGame('kai')">
-      <h3 style="color:#38bdf8;">⚡ Кай</h3>
+      <h3 style="color:#38bdf8;">Кай</h3>
       <span class="tag" style="background:#0284c7;">БОЕЦ</span>
       <div class="skin-active" id="label-kai">Скин: Стандартен</div>
       <p>Бързи меле удари, енергиен импулс, скок напред и мълниеносен взрив.</p>
     </div>
     <div class="card" onclick="startGame('lyra')">
-      <h3 style="color:#f472b6;">🏹 Лира</h3>
+      <h3 style="color:#f472b6;">Лира</h3>
       <span class="tag" style="background:#db2777;">СТРЕЛЕЦ</span>
       <div class="skin-active" id="label-lyra">Скин: Стандартен</div>
       <p>Далекобойни стрели, пронизващ изстрел, отскок с щит и залп от копия.</p>
     </div>
     <div class="card" onclick="startGame('vorn')">
-      <h3 style="color:#fbbf24;">🛡️ Ворн</h3>
+      <h3 style="color:#fbbf24;">Ворн</h3>
       <span class="tag" style="background:#d97706;">ТАНК</span>
       <div class="skin-active" id="label-vorn">Скин: Стандартен</div>
       <p>Здрава броня, земен удар, защитен щит и зашеметяващ скок.</p>
@@ -248,25 +207,23 @@
   </div>
 </div>
 
-<!-- 4. SHOP МЕНЮ -->
 <div id="shopModal">
   <div class="shop-head">
-    <div class="pts-pill">💎 Points: <span id="shopPtsVal">1200</span></div>
+    <div class="pts-pill">Points: <span id="shopPtsVal">1200</span></div>
     <div style="display:flex; gap:8px;">
-      <button class="bonus-btn" onclick="addTestPoints()">+1000 Points (Тест)</button>
-      <button class="close-shop" onclick="closeShop()">✖ Затвори</button>
+      <button class="bonus-btn" onclick="addTestPoints()">+1000 Points</button>
+      <button class="close-shop" onclick="closeShop()">Затвори</button>
     </div>
   </div>
-  <h2 style="color:#38bdf8; margin-bottom:4px;">🛒 HERO SKIN SHOP</h2>
+  <h2 style="color:#38bdf8; margin-bottom:4px;">HERO SKIN SHOP</h2>
   <p style="font-size:12px; color:#94a3b8; margin-bottom:14px;">Обикновените скинове дават <b>+8 ATK</b>. <b>Zex LEGEND SKIN (20 € / 4000 Points)</b> сменя уменията и е <b>безплатен за теб</b>!</p>
   <div class="shop-grid" id="shopGrid"></div>
 </div>
 
-<!-- 5. HUD И АРЕНА -->
 <div id="hud">
   <div class="pill" id="stats">MID | LVL 1 | ATK 70 | K/D: 0/0</div>
   <div class="pill" style="color:#38bdf8;">EXP · MID · GOLD · JUNGLE</div>
-  <div class="pill" id="cores">🔵 3200  vs  🔴 3200</div>
+  <div class="pill" id="cores">3200 vs 3200</div>
 </div>
 
 <div id="gameover">
@@ -278,4 +235,488 @@
 <canvas id="game"></canvas>
 
 <script>
-//
+let authProvider = 'Gmail';
+let currentUser = null;
+try { currentUser = JSON.parse(localStorage.getItem('ac_current_user') || 'null'); } catch (e) {}
+
+const SKINS = [
+  { id: 'kai_common',  hero: 'kai',  name: 'Cyber Striker',    tier: 'COMMON', cost: 600,  priceEur: null,  bonusAtk: 8,  color: '#06b6d4', ring: '#22d3ee', desc: 'Обикновен скин за Кай (+8 Атака).' },
+  { id: 'lyra_common', hero: 'lyra', name: 'Starlight Hunter', tier: 'COMMON', cost: 600,  priceEur: null,  bonusAtk: 8,  color: '#e879f9', ring: '#f0abfc', desc: 'Обикновен скин за Лира (+8 Атака).' },
+  { id: 'vorn_common', hero: 'vorn', name: 'Obsidian Monk',    tier: 'COMMON', cost: 600,  priceEur: null,  bonusAtk: 8,  color: '#fb923c', ring: '#fed7aa', desc: 'Обикновен скин за Ворн (+8 Атака).' },
+  { id: 'zex_legend',  hero: 'zex',  name: 'Eclipse Phantom',  tier: 'LEGEND', cost: 4000, priceEur: '20 €', bonusAtk: 15, color: '#fde047', ring: '#c084fc', desc: 'LEGEND SKIN за Zex! Нови умения и +15 Атака.' }
+];
+
+let accountData = { points: 1200, ownedSkins: [], equippedSkins: { zex: null, kai: null, lyra: null, vorn: null } };
+
+function isOwnerVip(email) {
+  return Boolean(email && email.toLowerCase().indexOf('angelkeskinov606') !== -1);
+}
+
+function loadUserData() {
+  if (!currentUser) return;
+  try {
+    const key = 'ac_profile_' + encodeURIComponent(currentUser.email.toLowerCase());
+    const saved = JSON.parse(localStorage.getItem(key) || 'null');
+    accountData = saved || { points: 1200, ownedSkins: [], equippedSkins: { zex: null, kai: null, lyra: null, vorn: null } };
+  } catch (e) {}
+  if (isOwnerVip(currentUser.email)) {
+    if (accountData.ownedSkins.indexOf('zex_legend') === -1) accountData.ownedSkins.push('zex_legend');
+    accountData.equippedSkins.zex = 'zex_legend';
+  }
+  saveUserData();
+}
+
+function saveUserData() {
+  if (!currentUser) return;
+  try {
+    const key = 'ac_profile_' + encodeURIComponent(currentUser.email.toLowerCase());
+    localStorage.setItem(key, JSON.stringify(accountData));
+  } catch (e) {}
+  updateStoreUI();
+}
+
+function setProvider(prov) {
+  authProvider = prov;
+  document.getElementById('provGmail').classList.toggle('active', prov === 'Gmail');
+  document.getElementById('provApple').classList.toggle('active', prov === 'Apple');
+}
+
+function loginAccount() {
+  const email = (document.getElementById('accEmail').value || '').trim();
+  if (!email || email.indexOf('@') === -1) {
+    alert('Въведи валиден Gmail или Apple имейл.');
+    return;
+  }
+  currentUser = { provider: authProvider, email: email };
+  try { localStorage.setItem('ac_current_user', JSON.stringify(currentUser)); } catch (e) {}
+  loadUserData();
+  document.getElementById('authScreen').style.display = 'none';
+  document.getElementById('menu').style.display = 'flex';
+  updateStoreUI();
+}
+
+function logoutAccount() {
+  currentUser = null;
+  try { localStorage.removeItem('ac_current_user'); } catch (e) {}
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('authScreen').style.display = 'flex';
+}
+
+function addTestPoints() {
+  accountData.points += 1000;
+  saveUserData();
+  renderShop();
+}
+
+function updateStoreUI() {
+  document.getElementById('ptsVal').textContent = accountData.points;
+  document.getElementById('shopPtsVal').textContent = accountData.points;
+  if (currentUser) {
+    const vipTag = isOwnerVip(currentUser.email) ? ' [FREE LEGEND]' : '';
+    document.getElementById('accBadge').textContent = currentUser.provider + ': ' + currentUser.email + vipTag;
+  }
+  const list = ['zex', 'kai', 'lyra', 'vorn'];
+  for (let i = 0; i < list.length; i++) {
+    const h = list[i];
+    let s = null;
+    for (let j = 0; j < SKINS.length; j++) if (SKINS[j].id === accountData.equippedSkins[h]) s = SKINS[j];
+    document.getElementById('label-' + h).textContent = s ? ('Скин: ' + s.name + ' (+' + s.bonusAtk + ' ATK)') : 'Скин: Стандартен';
+  }
+}
+
+function openShop() { document.getElementById('shopModal').style.display = 'flex'; renderShop(); }
+function closeShop() { document.getElementById('shopModal').style.display = 'none'; }
+
+function renderShop() {
+  const grid = document.getElementById('shopGrid');
+  grid.innerHTML = '';
+  const vip = currentUser && isOwnerVip(currentUser.email);
+  for (let i = 0; i < SKINS.length; i++) {
+    const s = SKINS[i];
+    const isFree = s.id === 'zex_legend' && vip;
+    const owned = accountData.ownedSkins.indexOf(s.id) !== -1 || isFree;
+    const equipped = accountData.equippedSkins[s.hero] === s.id;
+    const isLeg = s.tier === 'LEGEND';
+    let btnText = 'КУПИ (' + s.cost + ' PTS)';
+    if (equipped) btnText = 'ИЗБРАН';
+    else if (owned) btnText = 'ОБЛЕЧИ СКИНА';
+    else if (isFree) btnText = 'БЕЗПЛАТНО ЗА ТЕБ';
+    const priceLabel = isLeg ? (isFree ? 'БЕЗПЛАТЕН' : s.priceEur + ' / ' + s.cost + ' PTS') : (s.cost + ' Points');
+    const card = document.createElement('div');
+    card.className = 'skin-card' + (isLeg ? ' legend' : '');
+    card.innerHTML =
+      '<div style="font-size:10px;font-weight:900;color:' + (isLeg ? '#fde047' : '#38bdf8') + ';">' + (isLeg ? 'ZEX LEGEND SKIN' : 'COMMON SKIN') + ' · ' + priceLabel + '</div>' +
+      '<h4>' + s.name + '</h4>' +
+      '<div class="stat">+' + s.bonusAtk + ' АТАКА</div>' +
+      '<p>' + s.desc + '</p>' +
+      '<button class="buy-btn ' + (equipped ? 'equipped' : '') + '" onclick="handleSkinBtn(\'' + s.id + '\')">' + btnText + '</button>';
+    grid.appendChild(card);
+  }
+}
+
+function handleSkinBtn(id) {
+  let s = null;
+  for (let i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) s = SKINS[i];
+  if (!s) return;
+  const isFree = s.id === 'zex_legend' && currentUser && isOwnerVip(currentUser.email);
+  if (accountData.ownedSkins.indexOf(id) !== -1 || isFree) {
+    if (accountData.ownedSkins.indexOf(id) === -1) accountData.ownedSkins.push(id);
+    accountData.equippedSkins[s.hero] = accountData.equippedSkins[s.hero] === id ? null : id;
+    saveUserData();
+    renderShop();
+    return;
+  }
+  if (accountData.points < s.cost) { alert('Нужни са ' + s.cost + ' Points.'); return; }
+  accountData.points -= s.cost;
+  accountData.ownedSkins.push(id);
+  accountData.equippedSkins[s.hero] = id;
+  saveUserData();
+  renderShop();
+}
+
+const prevCanvas = document.getElementById('skinPreview');
+const pctx = prevCanvas.getContext('2d');
+let loaderDone = false;
+
+function drawLiveLegendPreview(t) {
+  if (loaderDone) return;
+  const sec = t / 1000;
+  pctx.clearRect(0, 0, 220, 220);
+  const cx = 110, cy = 115 + Math.sin(sec * 3.6) * 8;
+  pctx.beginPath(); pctx.arc(cx, cy, 56 + Math.sin(sec * 4.5) * 6, 0, Math.PI * 2);
+  pctx.strokeStyle = 'rgba(253,224,71,0.55)'; pctx.lineWidth = 3; pctx.stroke();
+  pctx.beginPath(); pctx.arc(cx, cy, 28, 0, Math.PI * 2);
+  pctx.fillStyle = '#fde047'; pctx.fill();
+  pctx.lineWidth = 4; pctx.strokeStyle = '#c084fc'; pctx.stroke();
+  pctx.fillStyle = '#1e1b4b';
+  pctx.fillRect(cx - 10 + Math.sin(sec * 2.4) * 4, cy - 5, 5, 7);
+  pctx.fillRect(cx + 5 + Math.sin(sec * 2.4) * 4, cy - 5, 5, 7);
+  requestAnimationFrame(drawLiveLegendPreview);
+}
+requestAnimationFrame(drawLiveLegendPreview);
+
+document.getElementById('netStatus').textContent = navigator.onLine
+  ? 'Интернет връзка: АКТИВНА — зареждане на ресурсите...'
+  : 'Офлайн режим — зареждане на локалните ресурси...';
+
+let pct = 0;
+const loadBar = document.getElementById('loadBar');
+const loadText = document.getElementById('loadText');
+const loadInterval = setInterval(function () {
+  pct += 5;
+  if (pct > 100) pct = 100;
+  loadBar.style.width = pct + '%';
+  loadText.textContent = 'Зареждане на арената и героя Zex... ' + pct + '%';
+  if (pct >= 100) {
+    clearInterval(loadInterval);
+    setTimeout(function () {
+      loaderDone = true;
+      document.getElementById('loader').style.display = 'none';
+      if (currentUser) {
+        loadUserData();
+        document.getElementById('menu').style.display = 'flex';
+        updateStoreUI();
+      } else {
+        document.getElementById('authScreen').style.display = 'flex';
+      }
+    }, 250);
+  }
+}, 80);
+
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = window.innerWidth;
+let H = canvas.height = window.innerHeight;
+window.addEventListener('resize', function () { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
+
+const MAP_W = 2400, MAP_H = 1400;
+const EXP_Y = 220, MID_Y = MAP_H / 2, GOLD_Y = MAP_H - 220;
+const HERO_DEFS = {
+  zex:  { name: 'Zex',  color: '#c084fc', hp: 860,  speed: 265, atk: 76, range: 85,  cd: [2.8, 4.8, 9.5] },
+  kai:  { name: 'Кай',  color: '#38bdf8', hp: 980,  speed: 245, atk: 70, range: 78,  cd: [3.4, 5.2, 10.5] },
+  lyra: { name: 'Лира', color: '#f472b6', hp: 800,  speed: 230, atk: 65, range: 270, cd: [3.2, 5.8, 11.5] },
+  vorn: { name: 'Ворн', color: '#fbbf24', hp: 1400, speed: 205, atk: 54, range: 72,  cd: [3.8, 6.2, 11.5] }
+};
+
+let selectedRole = 'MID';
+function selectRole(role) {
+  selectedRole = role;
+  const btns = document.querySelectorAll('.role-btn');
+  for (let i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-role') === role);
+}
+
+let running = false, lastTime = 0, waveTimer = 2, xp = 0, kills = 0, deaths = 0;
+let player = null, enemies = [], allies = [], minions = [], towers = [], projectiles = [];
+let camera = { x: 0, y: 0 };
+let joy = { active: false, id: null, sx: 110, sy: H - 110, dx: 0, dy: 0 };
+
+function getButtons() {
+  const bx = W - 85, by = H - 85;
+  return [
+    { id: 0, label: 'ATK', x: bx,      y: by,      r: 40, color: '#ef4444' },
+    { id: 1, label: 'S1',  x: bx - 90, y: by + 10, r: 29, color: '#38bdf8' },
+    { id: 2, label: 'S2',  x: bx - 68, y: by - 68, r: 29, color: '#a855f7' },
+    { id: 3, label: 'ULT', x: bx + 10, y: by - 90, r: 32, color: '#f59e0b' }
+  ];
+}
+
+canvas.addEventListener('touchstart', function (e) {
+  e.preventDefault();
+  for (let i = 0; i < e.changedTouches.length; i++) {
+    const t = e.changedTouches[i];
+    if (t.clientX < W * 0.45 && !joy.active) {
+      joy.active = true; joy.id = t.identifier; joy.sx = t.clientX; joy.sy = t.clientY; joy.dx = 0; joy.dy = 0;
+    } else {
+      const btns = getButtons();
+      for (let b = 0; b < btns.length; b++) {
+        if (Math.hypot(t.clientX - btns[b].x, t.clientY - btns[b].y) <= btns[b].r + 14) triggerAction(btns[b].id);
+      }
+    }
+  }
+}, { passive: false });
+
+canvas.addEventListener('touchmove', function (e) {
+  e.preventDefault();
+  for (let i = 0; i < e.changedTouches.length; i++) {
+    const t = e.changedTouches[i];
+    if (joy.active && t.identifier === joy.id) {
+      const vx = t.clientX - joy.sx, vy = t.clientY - joy.sy;
+      const dist = Math.hypot(vx, vy) || 1;
+      joy.dx = (vx / dist) * Math.min(dist, 50) / 50;
+      joy.dy = (vy / dist) * Math.min(dist, 50) / 50;
+    }
+  }
+}, { passive: false });
+
+canvas.addEventListener('touchend', function (e) {
+  for (let i = 0; i < e.changedTouches.length; i++) {
+    if (joy.active && e.changedTouches[i].identifier === joy.id) { joy.active = false; joy.dx = 0; joy.dy = 0; }
+  }
+});
+
+canvas.addEventListener('mousedown', function (e) {
+  const btns = getButtons();
+  for (let b = 0; b < btns.length; b++) {
+    if (Math.hypot(e.clientX - btns[b].x, e.clientY - btns[b].y) <= btns[b].r + 10) triggerAction(btns[b].id);
+  }
+});
+
+function createHero(type, team, role, isPlayer) {
+  const d = HERO_DEFS[type];
+  let skin = null;
+  if (isPlayer) {
+    for (let i = 0; i < SKINS.length; i++) if (SKINS[i].id === accountData.equippedSkins[type]) skin = SKINS[i];
+  }
+  const startX = team === 'blue' ? 280 : MAP_W - 280;
+  const startY = role === 'EXP' ? EXP_Y : (role === 'GOLD' || role === 'ROAM' ? GOLD_Y : MID_Y);
+  return {
+    type: type, team: team, role: role, x: startX, y: startY, r: 22, isPlayer: Boolean(isPlayer),
+    isLegend: Boolean(skin && skin.tier === 'LEGEND'),
+    hp: d.hp, maxHp: d.hp, speed: d.speed, atk: d.atk + (skin ? skin.bonusAtk : 0), range: d.range,
+    color: team === 'blue' ? (skin ? skin.color : d.color) : '#f87171',
+    atkCd: 0, skillCd: [0, 0, 0], maxCd: d.cd, respawn: 0, lvl: 1
+  };
+}
+
+function startGame(heroType) {
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('hud').style.display = 'flex';
+  towers = [
+    { team: 'blue', core: true,  x: 160,         y: MID_Y,  hp: 3200, maxHp: 3200, r: 42 },
+    { team: 'blue', core: false, x: 700,         y: MID_Y,  hp: 1500, maxHp: 1500, r: 28 },
+    { team: 'red',  core: true,  x: MAP_W - 160, y: MID_Y,  hp: 3200, maxHp: 3200, r: 42 },
+    { team: 'red',  core: false, x: MAP_W - 700, y: MID_Y,  hp: 1500, maxHp: 1500, r: 28 }
+  ];
+  player = createHero(heroType, 'blue', selectedRole, true);
+  allies = [player, createHero('kai', 'blue', 'EXP', false), createHero('lyra', 'blue', 'ROAM', false)];
+  enemies = [createHero('vorn', 'red', 'EXP', false), createHero('kai', 'red', 'MID', false), createHero('lyra', 'red', 'JUNGLE', false)];
+  minions = [];
+  projectiles = [];
+  spawnWave();
+  running = true;
+  lastTime = performance.now();
+  requestAnimationFrame(loop);
+}
+
+function spawnWave() {
+  for (let i = 0; i < 3; i++) {
+    minions.push({ team: 'blue', x: 300 - i * 32, y: MID_Y, hp: 220, maxHp: 220, r: 12, atk: 24, cd: 0 });
+    minions.push({ team: 'red',  x: MAP_W - 300 + i * 32, y: MID_Y, hp: 220, maxHp: 220, r: 12, atk: 24, cd: 0 });
+  }
+}
+
+function nearestEnemy(src, maxR) {
+  let best = null, bestD = maxR;
+  const pool = src.team === 'blue'
+    ? enemies.filter(function (e) { return e.respawn <= 0; }).concat(minions.filter(function (m) { return m.team === 'red'; }), towers.filter(function (t) { return t.team === 'red' && t.hp > 0; }))
+    : allies.filter(function (a) { return a.respawn <= 0; }).concat(minions.filter(function (m) { return m.team === 'blue'; }), towers.filter(function (t) { return t.team === 'blue' && t.hp > 0; }));
+  for (let i = 0; i < pool.length; i++) {
+    const d = Math.hypot(pool[i].x - src.x, pool[i].y - src.y);
+    if (d < bestD) { bestD = d; best = pool[i]; }
+  }
+  return best;
+}
+
+function hit(target, dmg, owner) {
+  if (!target || target.hp <= 0) return;
+  target.hp -= dmg;
+  if (target.hp <= 0) {
+    target.hp = 0;
+    if (target.isPlayer !== undefined) {
+      target.respawn = 5;
+      if (owner && owner.isPlayer) { kills++; accountData.points += 35; saveUserData(); }
+      if (target.isPlayer) deaths++;
+    }
+  }
+}
+
+function triggerAction(id) {
+  if (!player || player.respawn > 0) return;
+  if (id === 0 && player.atkCd <= 0) {
+    const t = nearestEnemy(player, player.range + 40);
+    if (t) {
+      player.atkCd = 0.45;
+      if (player.range > 120) {
+        const ang = Math.atan2(t.y - player.y, t.x - player.x);
+        projectiles.push({ team: 'blue', x: player.x, y: player.y, vx: Math.cos(ang) * 560, vy: Math.sin(ang) * 560, dmg: player.atk, r: 7, color: '#f472b6', life: 0.7, owner: player });
+      } else {
+        hit(t, player.atk, player);
+      }
+    }
+    return;
+  }
+  const idx = id - 1;
+  if (idx >= 0 && player.skillCd[idx] <= 0) {
+    player.skillCd[idx] = player.maxCd[idx];
+    const t = nearestEnemy(player, 420);
+    const ang = t ? Math.atan2(t.y - player.y, t.x - player.x) : 0;
+    const mult = (player.type === 'zex' && player.isLegend) ? 2.6 : 1.9;
+    projectiles.push({ team: 'blue', x: player.x, y: player.y, vx: Math.cos(ang) * 650, vy: Math.sin(ang) * 650, dmg: player.atk * mult, r: 12, color: player.isLegend ? '#fde047' : player.color, life: 0.8, owner: player });
+  }
+}
+
+function loop(now) {
+  if (!running) return;
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+
+  waveTimer -= dt;
+  if (waveTimer <= 0) { spawnWave(); waveTimer = 14; }
+
+  if (player.respawn > 0) {
+    player.respawn -= dt;
+    if (player.respawn <= 0) { player.hp = player.maxHp; player.x = 280; player.y = MID_Y; }
+  } else {
+    player.atkCd = Math.max(0, player.atkCd - dt);
+    for (let i = 0; i < 3; i++) player.skillCd[i] = Math.max(0, player.skillCd[i] - dt);
+    player.x = Math.max(40, Math.min(MAP_W - 40, player.x + joy.dx * player.speed * dt));
+    player.y = Math.max(40, Math.min(MAP_H - 40, player.y + joy.dy * player.speed * dt));
+  }
+
+  const bots = allies.slice(1).concat(enemies);
+  for (let i = 0; i < bots.length; i++) {
+    const b = bots[i];
+    if (b.respawn > 0) { b.respawn -= dt; if (b.respawn <= 0) { b.hp = b.maxHp; b.x = b.team === 'blue' ? 280 : MAP_W - 280; } continue; }
+    b.atkCd = Math.max(0, b.atkCd - dt);
+    const t = nearestEnemy(b, 260);
+    if (t) {
+      const d = Math.hypot(t.x - b.x, t.y - b.y);
+      if (d > b.range) { b.x += ((t.x - b.x) / d) * b.speed * dt; b.y += ((t.y - b.y) / d) * b.speed * dt; }
+      else if (b.atkCd <= 0) { b.atkCd = 0.85; hit(t, b.atk, b); }
+    } else {
+      const gx = b.team === 'blue' ? MAP_W - 200 : 200;
+      const d = Math.abs(gx - b.x) || 1;
+      b.x += ((gx - b.x) / d) * b.speed * 0.7 * dt;
+    }
+  }
+
+  for (let i = 0; i < minions.length; i++) {
+    const m = minions[i];
+    if (m.hp <= 0) continue;
+    m.cd = Math.max(0, m.cd - dt);
+    const t = nearestEnemy(m, 150);
+    if (t) {
+      const d = Math.hypot(t.x - m.x, t.y - m.y);
+      if (d > 38) { m.x += ((t.x - m.x) / d) * 120 * dt; m.y += ((t.y - m.y) / d) * 120 * dt; }
+      else if (m.cd <= 0) { m.cd = 1.0; hit(t, m.atk, m); }
+    } else {
+      m.x += (m.team === 'blue' ? 120 : -120) * dt;
+    }
+  }
+  minions = minions.filter(function (m) { return m.hp > 0; });
+
+  for (let i = 0; i < projectiles.length; i++) {
+    const p = projectiles[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+    const t = nearestEnemy({ team: p.team, x: p.x, y: p.y }, p.r + 22);
+    if (t) { hit(t, p.dmg, p.owner); p.life = 0; }
+  }
+  projectiles = projectiles.filter(function (p) { return p.life > 0; });
+
+  camera.x = Math.max(0, Math.min(MAP_W - W, player.x - W / 2));
+  camera.y = Math.max(0, Math.min(MAP_H - H, player.y - H / 2));
+
+  document.getElementById('stats').textContent = selectedRole + ' | ATK ' + player.atk + ' | K/D: ' + kills + '/' + deaths;
+  document.getElementById('cores').textContent = 'Blue ' + Math.ceil(towers[0].hp) + ' vs Red ' + Math.ceil(towers[2].hp);
+
+  if (towers[0].hp <= 0 || towers[2].hp <= 0) {
+    running = false;
+    document.getElementById('gameover').style.display = 'flex';
+    document.getElementById('endTitle').textContent = towers[2].hp <= 0 ? 'ПОБЕДА!' : 'ПОРАЖЕНИЕ';
+  }
+
+  draw();
+  requestAnimationFrame(loop);
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.save();
+  ctx.translate(-camera.x, -camera.y);
+  ctx.fillStyle = '#0c1a17'; ctx.fillRect(0, 0, MAP_W, MAP_H);
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(140, MID_Y - 60, MAP_W - 280, 120);
+
+  for (let i = 0; i < towers.length; i++) {
+    const tw = towers[i];
+    if (tw.hp <= 0) continue;
+    ctx.beginPath(); ctx.arc(tw.x, tw.y, tw.r, 0, Math.PI * 2);
+    ctx.fillStyle = tw.team === 'blue' ? '#1d4ed8' : '#b91c1c'; ctx.fill();
+  }
+  for (let i = 0; i < minions.length; i++) {
+    const m = minions[i];
+    ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+    ctx.fillStyle = m.team === 'blue' ? '#60a5fa' : '#f87171'; ctx.fill();
+  }
+  const all = allies.concat(enemies);
+  for (let i = 0; i < all.length; i++) {
+    const h = all[i];
+    if (h.respawn > 0) continue;
+    ctx.beginPath(); ctx.arc(h.x, h.y, h.r, 0, Math.PI * 2);
+    ctx.fillStyle = h.color; ctx.fill();
+    if (h.isLegend) { ctx.lineWidth = 3; ctx.strokeStyle = '#fde047'; ctx.stroke(); }
+  }
+  for (let i = 0; i < projectiles.length; i++) {
+    const p = projectiles[i];
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color; ctx.fill();
+  }
+  ctx.restore();
+
+  if (running) {
+    ctx.beginPath(); ctx.arc(joy.sx, joy.sy, 50, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(joy.sx + joy.dx * 42, joy.sy + joy.dy * 42, 22, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(56,189,248,0.65)'; ctx.fill();
+    const btns = getButtons();
+    for (let i = 0; i < btns.length; i++) {
+      const b = btns[i];
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = b.color; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(b.label, b.x, b.y);
+    }
+  }
+}
+</script>
+</body>
+</html>
